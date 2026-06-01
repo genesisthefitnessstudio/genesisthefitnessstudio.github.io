@@ -717,19 +717,19 @@ section { padding: 96px 0; }
 /* RESULT SCREENS */
 #result-screen { display: none; }
 #result-screen.vis { display: block; }
-.r-box {
+.result-box {
   max-width: 600px; margin: 60px auto 0;
   border: 1px solid var(--border);
   padding: 52px 44px; text-align: center;
   display: none; animation: fadeUp 0.55s ease forwards;
 }
-.r-box.show { display: block; }
-.r-box::before { content: ''; display: block; position: absolute; left: 0; right: 0; top: 0; height: 2px; }
-.r-box { position: relative; overflow: hidden; }
-.r-box.high::before { background: var(--red-bright); }
-.r-box.high { background: var(--charcoal); }
-.r-box.low { background: var(--off-black); }
-.r-box.low::before { background: var(--muted); }
+.result-box.show { display: block; }
+.result-box::before { content: ''; display: block; position: absolute; left: 0; right: 0; top: 0; height: 2px; }
+.result-box { position: relative; overflow: hidden; }
+.result-box.high::before { background: var(--red-bright); }
+.result-box.high { background: var(--charcoal); }
+.result-box.low { background: var(--off-black); }
+.result-box.low::before { background: var(--muted); }
 .r-title {
   font-family: var(--font-heading);
   font-weight: 800; font-size: 2.2rem;
@@ -1056,7 +1056,7 @@ footer {
   .btn-back, .btn-next { width: 100%; justify-content: center; padding: 14px 18px; }
 
   /* ── Result boxes ── */
-  .r-box { padding: 28px 18px; margin: 28px auto 0; }
+  .result-box { padding: 28px 18px; margin: 28px auto 0; }
   .r-title { font-size: 1.6rem; }
   .r-body { font-size: 0.86rem; margin-bottom: 24px; }
   .booking-ph { padding: 18px; font-size: 0.65rem; }
@@ -1535,12 +1535,12 @@ footer {
           <div class="step" id="s3">
             <p class="step-q">What are your <em>goals?</em> <span style="font-size:0.72rem;font-family:var(--font-mono);color:var(--muted);font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:0.08em;display:block;margin-top:6px">Select all that apply</span></p>
             <div class="radios" id="rg-goal">
-              <label class="r-opt r-check" onclick="toggleGoal(this,'Fat Loss & Body Composition')"><input type="checkbox" name="goal"><span class="r-box"></span><span class="r-text">Fat Loss & Body Composition</span></label>
-              <label class="r-opt r-check" onclick="toggleGoal(this,'Muscle Gain & Hypertrophy')"><input type="checkbox" name="goal"><span class="r-box"></span><span class="r-text">Muscle Gain & Hypertrophy</span></label>
-              <label class="r-opt r-check" onclick="toggleGoal(this,'Strength Development')"><input type="checkbox" name="goal"><span class="r-box"></span><span class="r-text">Strength Development</span></label>
-              <label class="r-opt r-check" onclick="toggleGoal(this,'Athletic Performance')"><input type="checkbox" name="goal"><span class="r-box"></span><span class="r-text">Athletic Performance</span></label>
-              <label class="r-opt r-check" onclick="toggleGoal(this,'General Health & Longevity')"><input type="checkbox" name="goal"><span class="r-box"></span><span class="r-text">General Health & Longevity</span></label>
-              <label class="r-opt r-check" onclick="toggleGoal(this,'Body Recomposition')"><input type="checkbox" name="goal"><span class="r-box"></span><span class="r-text">Body Recomposition</span></label>
+              <label class="r-opt r-check" onclick="toggleGoal(event,this,'Fat Loss & Body Composition')"><span class="r-box"></span><span class="r-text">Fat Loss & Body Composition</span></label>
+              <label class="r-opt r-check" onclick="toggleGoal(event,this,'Muscle Gain & Hypertrophy')"><span class="r-box"></span><span class="r-text">Muscle Gain & Hypertrophy</span></label>
+              <label class="r-opt r-check" onclick="toggleGoal(event,this,'Strength Development')"><span class="r-box"></span><span class="r-text">Strength Development</span></label>
+              <label class="r-opt r-check" onclick="toggleGoal(event,this,'Athletic Performance')"><span class="r-box"></span><span class="r-text">Athletic Performance</span></label>
+              <label class="r-opt r-check" onclick="toggleGoal(event,this,'General Health & Longevity')"><span class="r-box"></span><span class="r-text">General Health & Longevity</span></label>
+              <label class="r-opt r-check" onclick="toggleGoal(event,this,'Body Recomposition')"><span class="r-box"></span><span class="r-text">Body Recomposition</span></label>
             </div>
             <div class="err" id="e-goal">Please select at least one goal.</div>
             <div class="f-nav">
@@ -1583,25 +1583,23 @@ footer {
 
     <!-- RESULT -->
     <div id="result-screen">
-      <div class="r-box high" id="r-high">
-        <p class="mono" style="margin-bottom:16px">Application Review Complete</p>
+      <div class="result-box high" id="r-high">
+        <p class="mono" style="margin-bottom:16px">Application Received</p>
         <h3 class="r-title red">You're a Strong Fit for Genesis.</h3>
-        <p class="r-body">Based on your responses, you demonstrate the commitment and intent that Genesis is built for. Select a time for your complimentary assessment below.</p>
-        <div class="booking-ph">
-          [ Calendar Booking Widget — Embed Calendly or Cal.com here ]<br>
-          <span style="opacity:0.6;font-size:0.65rem">&lt;div class="calendly-inline-widget" data-url="YOUR_LINK"&gt;&lt;/div&gt;</span>
-        </div>
-        <p class="booking-note">Confirmation sent via WhatsApp and email. Our team will call within 24 hours to prepare for your session.</p>
+        <p class="r-body">Based on your responses, you look like exactly who Genesis is built for. We're opening WhatsApp so you can connect with our team directly — they'll sort your complimentary assessment from there.</p>
+        <p class="booking-note">If WhatsApp didn't open automatically, <a href="https://wa.me/918108431282" target="_blank" rel="noopener" style="color:var(--red-bright);text-decoration:underline">tap here to message us.</a></p>
       </div>
-      <div class="r-box high" id="r-medium">
+      <div class="result-box high" id="r-medium">
         <p class="mono" style="margin-bottom:16px">Application Received</p>
         <h3 class="r-title">We'll Be In Touch.</h3>
-        <p class="r-body">Thank you for applying. Our team will review your responses and reach out within 48 hours to determine whether a Genesis assessment is the right next step for you.</p>
-        <p class="booking-note">Keep an eye on your WhatsApp and email inbox.</p>
+        <p class="r-body">Thank you for applying. We're opening WhatsApp so you can reach our team directly — they'll review your application and get back to you within 48 hours.</p>
+        <p class="booking-note">If WhatsApp didn't open automatically, <a href="https://wa.me/918108431282" target="_blank" rel="noopener" style="color:var(--red-bright);text-decoration:underline">tap here to message us.</a></p>
       </div>
-      <div class="r-box low" id="r-low">
-        <h3 class="r-title">Thank You for Your Application.</h3>
-        <p class="r-body">We've received your details. Our team reviews all applications and will be in touch if we feel Genesis is the right fit for where you are in your fitness journey right now.</p>
+      <div class="result-box low" id="r-low">
+        <p class="mono" style="margin-bottom:16px">Application Received</p>
+        <h3 class="r-title">Thank You for Applying.</h3>
+        <p class="r-body">We've received your details and will be in touch. If you have any questions in the meantime, feel free to reach us on WhatsApp.</p>
+        <p class="booking-note">If WhatsApp didn't open automatically, <a href="https://wa.me/918108431282" target="_blank" rel="noopener" style="color:var(--red-bright);text-decoration:underline">tap here to message us.</a></p>
       </div>
     </div>
 
@@ -1723,7 +1721,8 @@ function selRad(el, grp, val) {
   hideErr('e-' + grp);
 }
 
-function toggleGoal(el, val) {
+function toggleGoal(e, el, val) {
+  e.preventDefault();
   el.classList.toggle('sel');
   const idx = fd.goals.indexOf(val);
   if (idx === -1) {
@@ -1794,14 +1793,8 @@ const timeLabel = {
 function submitForm() {
   if(!validate(4)) return;
   const s = score();
-  document.getElementById('form-wrap').style.display='none';
-  const rs = document.getElementById('result-screen');
-  rs.classList.add('vis');
-  const id = s>=4?'r-high':s>=2?'r-medium':'r-low';
-  document.getElementById(id).classList.add('show');
-  rs.scrollIntoView({behavior:'smooth',block:'start'});
 
-  // ── Internal lead log (score/priority never shown to client) ──
+  // ── Internal lead log ──
   console.log('%cGENESIS NEW LEAD', 'background:#9B1B1B;color:#fff;padding:2px 6px;border-radius:3px;font-weight:bold',
     '\nName:', fd.name,
     '\nPhone:', fd.phone,
@@ -1814,6 +1807,31 @@ function submitForm() {
     '\nScore:', s, '| Priority:', s>=4?'HIGH':s>=2?'MEDIUM':'LOW',
     '\nTime:', new Date().toLocaleString('en-IN')
   );
+
+  // ── Build WhatsApp message ──
+  const msg = [
+    `Hi Genesis! I just filled out your fitness assessment form.`,
+    ``,
+    `*Name:* ${fd.name}`,
+    `*Phone:* ${fd.phone}`,
+    `*Email:* ${fd.email}`,
+    fd.age ? `*Age:* ${fd.age}` : null,
+    `*Occupation:* ${fd.occ}`,
+    `*Goals:* ${fd.goals.join(', ')}`,
+  ].filter(Boolean).join('\n');
+
+  const waURL = `https://wa.me/918108431282?text=${encodeURIComponent(msg)}`;
+
+  // ── Show thank-you screen briefly, then open WhatsApp ──
+  document.getElementById('form-wrap').style.display='none';
+  const rs = document.getElementById('result-screen');
+  rs.classList.add('vis');
+  const id = s>=4?'r-high':s>=2?'r-medium':'r-low';
+  document.getElementById(id).classList.add('show');
+  rs.scrollIntoView({behavior:'smooth',block:'start'});
+
+  // Open WhatsApp after a short delay so the client sees the confirmation first
+  setTimeout(() => { window.open(waURL, '_blank'); }, 1200);
 }
 </script>
 </body>

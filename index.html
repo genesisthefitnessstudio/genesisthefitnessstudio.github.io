@@ -1809,6 +1809,8 @@ function submitForm() {
   );
 
   // ── Build WhatsApp message ──
+  const priority = s>=4?'HIGH':s>=2?'MEDIUM':'LOW';
+  const ref = s>=4?'G-A1':s>=2?'G-B2':'G-C3';
   const msg = [
     `Hi Genesis! I just filled out your fitness assessment form.`,
     ``,
@@ -1818,6 +1820,8 @@ function submitForm() {
     fd.age ? `*Age:* ${fd.age}` : null,
     `*Occupation:* ${fd.occ}`,
     `*Goals:* ${fd.goals.join(', ')}`,
+    ``,
+    `*Ref:* ${ref}`,
   ].filter(Boolean).join('\n');
 
   const waURL = `https://wa.me/918108431282?text=${encodeURIComponent(msg)}`;

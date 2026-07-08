@@ -1850,7 +1850,7 @@ function submitForm() {
   rs.scrollIntoView({behavior:'smooth',block:'start'});
 
   // Open WhatsApp after a short delay so the client sees the confirmation first
-  setTimeout(() => { window.open(waURL, '_blank'); }, 1200);
+  setTimeout(() => { window.location.href = waURL; }, 1200);
 }
 </script>
 </body>

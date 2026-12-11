@@ -1877,8 +1877,27 @@ function submitForm() {
   rs.scrollIntoView({behavior:'smooth',block:'start'});
 
   // Open WhatsApp after a short delay so the client sees the confirmation first
+  if (window.genesisConversion) window.genesisConversion();
   setTimeout(() => { window.location.href = waURL; }, 1200);
 }
+</script>
+<!-- Google Ads conversion: WhatsApp / call taps and assessment form -->
+<script>
+  window.genesisConversion = function () {
+    if (window.__genesisConvSent) return;
+    window.__genesisConvSent = true;
+    if (typeof gtag === 'function') {
+      gtag('event', 'conversion', {'send_to': 'AW-18172550016/LumcCK-9icodEIC3rNlD'});
+    }
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('wa.me') !== -1 || h.indexOf('api.whatsapp.com') !== -1 || h.indexOf('tel:') === 0) {
+      window.genesisConversion();
+    }
+  }, true);
 </script>
 </body>
 </html>

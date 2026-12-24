@@ -115,11 +115,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red-bright);outl
 .check input{accent-color:var(--red-bright);width:20px;height:20px;margin-top:1px}
 
 .pay{background:var(--charcoal);border:1px solid var(--border);border-radius:12px;padding:18px;display:grid;gap:14px}
-.pay-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pay-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .upi-id{font-family:var(--font-mono);font-size:.95rem;color:var(--white);word-break:break-all}
 .qr-box{display:flex;gap:16px;align-items:center}
-#qr{background:#fff;padding:8px;border-radius:8px;width:136px;height:136px;flex:none}
-#qr img,#qr canvas{width:120px!important;height:120px!important}
+.pay-steps{list-style:none;counter-reset:p;display:grid;gap:18px}
+.pay-steps>li{counter-increment:p;position:relative;padding-left:34px;font-size:.92rem;color:var(--silver)}
+.pay-steps>li::before{content:counter(p);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--mid);color:var(--white);font:600 .75rem var(--font-body);display:grid;place-items:center}
+.pay-steps b{color:var(--off-white)}
+.pay-steps .pay-row{margin-top:10px;background:var(--off-black);border:1px solid var(--border);border-radius:10px;padding:8px 8px 8px 14px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.app{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--border);border-radius:10px;background:var(--off-black);color:var(--white);text-decoration:none;font-weight:600;font-size:.9rem}
+.app:active{background:var(--red-dim);border-color:var(--red-bright)}
+.qr-box{display:flex;gap:16px;align-items:center;margin-top:10px}
+.qr-img{width:140px;height:auto;border-radius:8px;background:#fff;flex:none}
 .small{font-size:.8rem;color:var(--silver)}
 .err{color:#ff7a7a;font-size:.85rem;min-height:1em}
 .done{display:none;text-align:left;background:var(--charcoal);border:1px solid var(--red-border);border-radius:12px;padding:22px}
@@ -228,15 +236,30 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
 
       <div class="step-title"><span class="n">2</span><span class="heading">Pay ₹399 by UPI</span></div>
       <div class="pay">
-        <div class="pay-row">
-          <div><div class="small">Pay to</div><div class="upi-id" id="upiId"></div><div class="small" id="upiName"></div></div>
-          <button type="button" class="btn ghost" id="copyUpi">Copy UPI ID</button>
-        </div>
-        <a class="btn block" id="upiPay" href="#">Pay ₹399 with a UPI app</a>
-        <div class="qr-box">
-          <div id="qr" aria-label="UPI QR code"></div>
-          <p class="small">On a computer, or if the button doesn't open your UPI app: scan this QR code, or pay to the UPI ID above. Amount: <b style="color:var(--white)">₹399</b>.</p>
-        </div>
+        <ol class="pay-steps">
+          <li>
+            <b>Copy our UPI ID</b>
+            <div class="pay-row">
+              <div class="upi-id" id="upiId"></div>
+              <button type="button" class="btn ghost" id="copyUpi">Copy</button>
+            </div>
+          </li>
+          <li>
+            <b>Open your UPI app</b> and choose <b>"Pay to UPI ID"</b> (or "Pay anyone"), paste the ID and pay <b style="color:var(--white)">₹399</b>.
+            <div class="apps" id="appBtns">
+              <a class="app" data-app="gpay" href="#">GPay</a>
+              <a class="app" data-app="phonepe" href="#">PhonePe</a>
+              <a class="app" data-app="paytm" href="#">Paytm</a>
+            </div>
+          </li>
+          <li>
+            <b>Or scan our QR code.</b> On a phone, save the image, then use "scan from gallery" in your UPI app.
+            <div class="qr-box">
+              <img src="genesis-upi-qr.png" alt="Genesis UPI QR code, UPI ID 8108431282.1@hdfc" class="qr-img" width="160" height="187">
+              <a class="btn ghost" href="genesis-upi-qr.png" download="Genesis-UPI-QR.png" id="saveQr">Save QR</a>
+            </div>
+          </li>
+        </ol>
       </div>
       <label class="f">UPI transaction ID (UTR)
         <input type="text" name="utr" inputmode="numeric" placeholder="12-digit number from your payment receipt" required>
@@ -267,7 +290,6 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
 
 <div class="sticky hide" id="sticky"><a class="btn" href="#register">Book your spot · ₹399</a></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 /* ── Event settings: change these values only ───────────────────────── */
 var CFG = {
@@ -280,7 +302,7 @@ var CFG = {
   venue: 'Cafe TOS, Kharadi',
   venueMap: 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Cafe TOS Kharadi Pune'),
   distances: ['2.69 km', '5 km', '9 km'],
-  offer: 'Every runner gets <b>10% off a Genesis membership</b>.',
+  offer: 'Every runner gets <b>10% off a Genesis membership</b> when they join by <b>15 January 2027</b>.',
   spots: 20
 };
 /* ───────────────────────────────────────────────────────────────────── */
@@ -304,20 +326,34 @@ var CFG = {
   });
 
   document.getElementById('upiId').textContent=CFG.upiId;
-  document.getElementById('upiName').textContent=CFG.upiName;
-  var upiUrl='upi://pay?pa='+CFG.upiId+'&pn='+encodeURIComponent(CFG.upiName)+'&am='+CFG.price+'.00&cu=INR&tn='+encodeURIComponent('Genesis Run 2027');
-  var payBtn=document.getElementById('upiPay');
-  payBtn.href=upiUrl;
-  payBtn.addEventListener('click',function(){
-    if(window.fbq) fbq('track','InitiateCheckout',{value:CFG.price,currency:'INR',content_name:'Genesis Run 2027'});
-  });
-  try{ new QRCode(document.getElementById('qr'),{text:upiUrl,width:120,height:120,correctLevel:QRCode.CorrectLevel.M}); }catch(e){}
 
-  document.getElementById('copyUpi').addEventListener('click',function(){
-    var b=this;
-    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy UPI ID';},1600);};
-    if(navigator.clipboard){navigator.clipboard.writeText(CFG.upiId).then(done,function(){});}
+  // Buttons only open the app; the payer enters the UPI ID and amount there.
+  // (One-tap upi:// links were opening WhatsApp on some phones and are often
+  // blocked by UPI apps for personal UPI IDs.)
+  var ua=navigator.userAgent||'', isAndroid=/Android/i.test(ua), isIOS=/iPhone|iPad|iPod/i.test(ua);
+  var APPS={
+    gpay:   {ios:'gpay://',     pkg:'com.google.android.apps.nbu.paisa.user'},
+    phonepe:{ios:'phonepe://',  pkg:'com.phonepe.app'},
+    paytm:  {ios:'paytmmp://',  pkg:'net.one97.paytm'}
+  };
+  var appBox=document.getElementById('appBtns');
+  if(!isAndroid && !isIOS){ appBox.style.display='none'; }
+  appBox.querySelectorAll('[data-app]').forEach(function(a){
+    var c=APPS[a.getAttribute('data-app')];
+    a.href= isAndroid ? 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+c.pkg+';end' : c.ios;
+    a.addEventListener('click',function(){ trackCheckout(); copyId(); });
   });
+  function trackCheckout(){ if(window.fbq && !window.__ic){ window.__ic=1; fbq('track','InitiateCheckout',{value:CFG.price,currency:'INR',content_name:'Genesis Run 2027'}); } }
+  function copyId(cb){
+    var ok=function(){ if(cb) cb(); };
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(CFG.upiId).then(ok,fallback); } else { fallback(); }
+    function fallback(){ var t=document.createElement('textarea'); t.value=CFG.upiId; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0,99); try{document.execCommand('copy');}catch(e){} document.body.removeChild(t); ok(); }
+  }
+  document.getElementById('copyUpi').addEventListener('click',function(){
+    var b=this; trackCheckout();
+    copyId(function(){ b.textContent='Copied ✓'; setTimeout(function(){b.textContent='Copy';},1800); });
+  });
+  document.getElementById('saveQr').addEventListener('click',trackCheckout);
 
   var sticky=document.getElementById('sticky'), reg=document.getElementById('register'), strip=document.querySelector('.price-strip');
   var vis={strip:true,reg:false};

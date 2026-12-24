@@ -71,9 +71,13 @@ header.top span{font-family:var(--font-heading);font-weight:700;letter-spacing:.
 .price-strip{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 6px;padding:16px 18px;background:var(--charcoal);border:1px solid var(--border);border-radius:12px}
 .price{font-family:var(--font-heading);font-weight:800;font-size:2rem;color:var(--white)}
 .price small{display:block;font-family:var(--font-body);font-weight:500;font-size:.78rem;color:var(--silver);margin-top:2px}
-.btn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:var(--white);font:600 .95rem var(--font-body);cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;text-align:center;line-height:1.25;padding-top:10px;padding-bottom:10px;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:var(--white);font:600 .95rem var(--font-body);cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--red-bright)}
-.btn.block{width:100%}
+.btn.block{width:100%;max-width:100%}
+.price-strip .btn,.top-cta{white-space:nowrap;flex:none}
+.done,.last-step,.pay,.upload,form,section{min-width:0;max-width:100%}
+.last-step>*,.pay>*,.done>*{min-width:0}
+html,body{overflow-x:hidden}
 .btn.ghost{background:transparent;border:1px solid var(--border);color:var(--off-white)}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 
@@ -295,7 +299,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
           <li>In the same chat, tap <b>📎 / +</b> and attach your <b>payment screenshot</b> (it's the latest photo in your gallery).</li>
         </ol>
         <a class="btn block" id="waBtn" href="#">Send to Genesis on WhatsApp</a>
-        <button type="button" class="btn ghost block" id="shareBtn" hidden>Or share the screenshot straight to WhatsApp</button>
+        <button type="button" class="btn ghost block" id="shareBtn" hidden>Or share screenshot to WhatsApp</button>
       </div>
       <p class="small" style="margin-top:14px">We'll confirm your spot in the WhatsApp chat once the payment is checked. Questions? Message us on <a id="waPlain" href="#" style="color:var(--red-bright)">WhatsApp</a>.</p>
     </div>

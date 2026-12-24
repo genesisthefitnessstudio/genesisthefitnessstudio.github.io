@@ -69,7 +69,7 @@ header.top span{font-family:var(--font-heading);font-weight:700;letter-spacing:.
 .hero{padding-top:4px}
 .price-strip{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 6px;padding:16px 18px;background:var(--charcoal);border:1px solid var(--border);border-radius:12px}
 .price{font-family:var(--font-heading);font-weight:800;font-size:2rem;color:var(--white)}
-.price small{font-family:var(--font-body);font-weight:500;font-size:.8rem;color:var(--silver);margin-left:6px}
+.price small{display:block;font-family:var(--font-body);font-weight:500;font-size:.78rem;color:var(--silver);margin-top:2px}
 .btn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:var(--white);font:600 .95rem var(--font-body);cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--red-bright)}
 .btn.block{width:100%}
@@ -134,7 +134,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
 <body>
 
 <header class="top">
-  <a class="brand" href="/"><img src="/logo.png" alt=""><span>GENESIS</span></a>
+  <a class="brand" href="/" aria-label="Genesis home"><img src="/logo.png" alt="Genesis" style="width:auto;height:34px"></a>
   <a class="top-cta" href="#register">Book · ₹399</a>
 </header>
 
@@ -265,7 +265,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
   <a href="/" style="color:var(--silver)">genesisthefitnessstudio.in</a>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="#register">Book your spot · ₹399</a></div>
+<div class="sticky hide" id="sticky"><a class="btn" href="#register">Book your spot · ₹399</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -316,9 +316,12 @@ var CFG = {
     if(navigator.clipboard){navigator.clipboard.writeText(CFG.upiId).then(done,function(){});}
   });
 
-  var sticky=document.getElementById('sticky'), reg=document.getElementById('register');
+  var sticky=document.getElementById('sticky'), reg=document.getElementById('register'), strip=document.querySelector('.price-strip');
+  var vis={strip:true,reg:false};
+  function upd(){ sticky.classList.toggle('hide', vis.strip||vis.reg); }
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ sticky.classList.toggle('hide', es[0].isIntersecting); },{threshold:0.05}).observe(reg);
+    new IntersectionObserver(function(es){ vis.reg=es[0].isIntersecting||es[0].boundingClientRect.top<0; upd(); },{threshold:0}).observe(reg);
+    new IntersectionObserver(function(es){ vis.strip=es[0].isIntersecting||es[0].boundingClientRect.top>0; upd(); },{threshold:0}).observe(strip);
   }
 
   var form=document.getElementById('runForm'), err=document.getElementById('formErr');

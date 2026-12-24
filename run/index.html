@@ -127,7 +127,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red-bright);outl
 .app{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--border);border-radius:10px;background:var(--off-black);color:var(--white);text-decoration:none;font-weight:600;font-size:.9rem}
 .app:active{background:var(--red-dim);border-color:var(--red-bright)}
 .qr-box{display:flex;gap:16px;align-items:center;margin-top:10px}
-.qr-img{width:140px;height:auto;border-radius:8px;background:#fff;flex:none}
+.qr-main{background:#fff;border-radius:12px;padding:6px;max-width:320px;margin:0 auto;width:100%}
+.qr-main img{width:100%;border-radius:8px}
 .small{font-size:.8rem;color:var(--silver)}
 .err{color:#ff7a7a;font-size:.85rem;min-height:1em}
 .done{display:none;text-align:left;background:var(--charcoal);border:1px solid var(--red-border);border-radius:12px;padding:22px}
@@ -234,36 +235,22 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
         <textarea name="question" placeholder="e.g. How do I lose fat without losing strength?"></textarea>
       </label>
 
-      <div class="step-title"><span class="n">2</span><span class="heading">Pay ₹399 by UPI</span></div>
+      <div class="step-title"><span class="n">2</span><span class="heading">Pay ₹399</span></div>
       <div class="pay">
+        <div class="qr-main">
+          <img src="genesis-pay-qr.png" alt="Genesis The Fitness Studio payment QR code (HDFC SmartHub Vyapar)" width="806" height="907">
+        </div>
+        <a class="btn block" href="genesis-pay-qr.png" download="Genesis-Run-Payment-QR.png" id="saveQr">Save QR code</a>
         <ol class="pay-steps">
-          <li>
-            <b>Copy our UPI ID</b>
-            <div class="pay-row">
-              <div class="upi-id" id="upiId"></div>
-              <button type="button" class="btn ghost" id="copyUpi">Copy</button>
-            </div>
-          </li>
-          <li>
-            <b>Open your UPI app</b> and choose <b>"Pay to UPI ID"</b> (or "Pay anyone"), paste the ID and pay <b style="color:var(--white)">₹399</b>.
-            <div class="apps" id="appBtns">
-              <a class="app" data-app="gpay" href="#">GPay</a>
-              <a class="app" data-app="phonepe" href="#">PhonePe</a>
-              <a class="app" data-app="paytm" href="#">Paytm</a>
-            </div>
-          </li>
-          <li>
-            <b>Or scan our QR code.</b> On a phone, save the image, then use "scan from gallery" in your UPI app.
-            <div class="qr-box">
-              <img src="genesis-upi-qr.png" alt="Genesis UPI QR code, UPI ID 8108431282.1@hdfc" class="qr-img" width="160" height="187">
-              <a class="btn ghost" href="genesis-upi-qr.png" download="Genesis-UPI-QR.png" id="saveQr">Save QR</a>
-            </div>
-          </li>
+          <li><b>Save this QR code</b> (or take a screenshot).</li>
+          <li><b>Open any UPI app</b> (GPay, PhonePe, Paytm, BHIM), tap <b>Scan</b>, then choose the <b>gallery / photo</b> icon and pick the QR code. You can also scan it from another phone or a computer screen.</li>
+          <li><b>Pay ₹399</b> to <b>Genesis The Fitness Studio</b>.</li>
+          <li><b>Take a screenshot of the payment</b>. You'll send it to us on WhatsApp in the last step.</li>
         </ol>
       </div>
-      <label class="f">UPI transaction ID (UTR)
-        <input type="text" name="utr" inputmode="numeric" placeholder="12-digit number from your payment receipt" required>
-        <span class="small">Find it on your payment receipt in GPay, PhonePe or Paytm ("UPI transaction ID" or "UTR").</span>
+      <label class="f">UPI transaction ID (UTR) <span class="opt">(optional)</span>
+        <input type="text" name="utr" inputmode="numeric" placeholder="12-digit number from your payment receipt">
+        <span class="small">If you add it, we can confirm your spot faster.</span>
       </label>
 
       <div class="step-title"><span class="n">3</span><span class="heading">Confirm</span></div>
@@ -271,13 +258,13 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
 
       <p class="err" id="formErr" role="alert"></p>
       <button class="btn block" type="submit" id="submitBtn">Register &amp; send confirmation</button>
-      <p class="small">When you submit, WhatsApp opens with your registration ready to send to the Genesis team. Tap send and we'll confirm your spot once your payment is checked.</p>
+      <p class="small">When you submit, WhatsApp opens with your registration ready to send to the Genesis team. <b style="color:var(--white)">Send it, then attach your payment screenshot</b> in the same chat. We'll confirm your spot once the payment is checked.</p>
     </form>
 
     <div class="done" id="done">
       <p class="mono">Registration sent</p>
       <h3>See you on 2 January.</h3>
-      <p class="lead">We've received your details. Tap <b>send</b> in WhatsApp if you haven't already; the Genesis team will confirm your spot there once your payment is checked.</p>
+      <p class="lead">We've received your details. In WhatsApp, tap <b>send</b>, then <b>attach your payment screenshot</b> in the same chat. The Genesis team will confirm your spot there once the payment is checked.</p>
       <p class="small" style="margin-top:12px">WhatsApp didn't open? <a id="waFallback" href="#" style="color:var(--red-bright)">Tap here to send your confirmation.</a></p>
     </div>
   </section>
@@ -294,8 +281,6 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
 /* ── Event settings: change these values only ───────────────────────── */
 var CFG = {
   price: 399,
-  upiId: '8108431282.1@hdfc',                 // UPI ID that receives the ₹399
-  upiName: 'Genesis The Fitness Studio',
   whatsapp: '918108431282',         // studio WhatsApp that receives confirmations
   email: 'genesisthefitnessstudio@gmail.com',
   time: '7:00 AM · run starts 7:15',
@@ -325,34 +310,7 @@ var CFG = {
     rad.appendChild(l);
   });
 
-  document.getElementById('upiId').textContent=CFG.upiId;
-
-  // Buttons only open the app; the payer enters the UPI ID and amount there.
-  // (One-tap upi:// links were opening WhatsApp on some phones and are often
-  // blocked by UPI apps for personal UPI IDs.)
-  var ua=navigator.userAgent||'', isAndroid=/Android/i.test(ua), isIOS=/iPhone|iPad|iPod/i.test(ua);
-  var APPS={
-    gpay:   {ios:'gpay://',     pkg:'com.google.android.apps.nbu.paisa.user'},
-    phonepe:{ios:'phonepe://',  pkg:'com.phonepe.app'},
-    paytm:  {ios:'paytmmp://',  pkg:'net.one97.paytm'}
-  };
-  var appBox=document.getElementById('appBtns');
-  if(!isAndroid && !isIOS){ appBox.style.display='none'; }
-  appBox.querySelectorAll('[data-app]').forEach(function(a){
-    var c=APPS[a.getAttribute('data-app')];
-    a.href= isAndroid ? 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+c.pkg+';end' : c.ios;
-    a.addEventListener('click',function(){ trackCheckout(); copyId(); });
-  });
   function trackCheckout(){ if(window.fbq && !window.__ic){ window.__ic=1; fbq('track','InitiateCheckout',{value:CFG.price,currency:'INR',content_name:'Genesis Run 2027'}); } }
-  function copyId(cb){
-    var ok=function(){ if(cb) cb(); };
-    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(CFG.upiId).then(ok,fallback); } else { fallback(); }
-    function fallback(){ var t=document.createElement('textarea'); t.value=CFG.upiId; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0,99); try{document.execCommand('copy');}catch(e){} document.body.removeChild(t); ok(); }
-  }
-  document.getElementById('copyUpi').addEventListener('click',function(){
-    var b=this; trackCheckout();
-    copyId(function(){ b.textContent='Copied ✓'; setTimeout(function(){b.textContent='Copy';},1800); });
-  });
   document.getElementById('saveQr').addEventListener('click',trackCheckout);
 
   var sticky=document.getElementById('sticky'), reg=document.getElementById('register'), strip=document.querySelector('.price-strip');
@@ -376,16 +334,16 @@ var CFG = {
     if(!f.area.value) return fail('Please choose your area.', f.area);
     if(!dist) return fail('Please choose a distance.');
     if(!f.activity.value) return fail('Please tell us how active you are right now.', f.activity);
-    if(!/^\d{12}$/.test(utr)) return fail('Please enter the 12-digit UPI transaction ID (UTR) from your payment receipt.', f.utr);
+    if(utr && !/^\d{12}$/.test(utr)) return fail('The UPI transaction ID (UTR) should be 12 digits. Check it, or leave it blank and send your payment screenshot.', f.utr);
     if(!f.waiver.checked) return fail('Please tick the confirmation box.', f.waiver);
 
     var d={name:f.name.value.trim(),phone:phone,email:f.email.value.trim(),area:f.area.value,distance:dist,activity:f.activity.value,question:f.question.value.trim(),utr:utr};
     var msg='GENESIS RUN · SAT 2 JAN 2027 · REGISTRATION\n'+
       'Name: '+d.name+'\nWhatsApp: '+d.phone+(d.email?'\nEmail: '+d.email:'')+
       '\nArea: '+d.area+'\nDistance: '+d.distance+'\nActivity: '+d.activity+
-      '\nPaid: ₹'+CFG.price+' by UPI · UTR '+d.utr+
+      '\nPaid: ₹'+CFG.price+' by UPI'+(d.utr?' · UTR '+d.utr:'')+
       (d.question?'\nQuestion for coaches: '+d.question:'')+
-      '\n\nPlease confirm my spot.';
+      '\n\nI'm sending my payment screenshot next. Please confirm my spot.';
     var wa='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg);
 
     document.getElementById('submitBtn').disabled=true;
@@ -393,7 +351,7 @@ var CFG = {
     // Copy of every registration to the studio inbox
     try{
       fetch('https://formsubmit.co/ajax/'+CFG.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(Object.assign({_subject:'Genesis Run registration: '+d.name+' (UTR '+d.utr+')',_template:'table',_captcha:'false'},d))}).catch(function(){});
+        body:JSON.stringify(Object.assign({_subject:'Genesis Run registration: '+d.name+(d.utr?' (UTR '+d.utr+')':''),_template:'table',_captcha:'false'},d))}).catch(function(){});
     }catch(x){}
 
     if(window.fbq) fbq('track','Lead',{value:CFG.price,currency:'INR',content_name:'Genesis Run 2027'});

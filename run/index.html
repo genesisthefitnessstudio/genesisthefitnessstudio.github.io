@@ -50,6 +50,7 @@ fbq('track', 'ViewContent', {content_name: 'Genesis Run 2027', value: 399, curre
   --red:#9B1B1B;--red-bright:#B82020;--red-dim:rgba(155,27,27,.12);--red-border:rgba(155,27,27,.35);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--black);color:var(--off-white);font-family:var(--font-body);-webkit-font-smoothing:antialiased;line-height:1.55}
 img{max-width:100%;height:auto;display:block}
@@ -131,6 +132,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red-bright);outl
 .qr-main img{width:100%;border-radius:8px}
 .small{font-size:.8rem;color:var(--silver)}
 .err{color:#ff7a7a;font-size:.85rem;min-height:1em}
+.upload{display:grid;gap:12px}
+.shot-preview{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--charcoal);border:1px solid var(--border);border-radius:12px;padding:12px}
+.shot-preview img{width:96px;height:140px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--border)}
+.shot-status{font-size:.92rem;color:var(--off-white)}
+.shot-status.ok{color:#7bd88f}
+.shot-status.warn{color:#e0a64a}
+.shot-status .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--muted);border-top-color:var(--white);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.change{display:inline-block;margin-top:8px;text-decoration:underline;cursor:pointer}
+.last-step{margin-top:18px;display:grid;gap:14px;background:var(--off-black);border:1px solid var(--border);border-radius:12px;padding:16px}
 .done{display:none;text-align:left;background:var(--charcoal);border:1px solid var(--red-border);border-radius:12px;padding:22px}
 .done h3{font-family:var(--font-heading);font-weight:800;font-style:italic;text-transform:uppercase;font-size:1.8rem;color:var(--white);margin:8px 0}
 footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
@@ -242,30 +253,47 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
         </div>
         <a class="btn block" href="genesis-pay-qr.png" download="Genesis-Run-Payment-QR.png" id="saveQr">Save QR code</a>
         <ol class="pay-steps">
-          <li><b>Save this QR code</b> (or take a screenshot).</li>
-          <li><b>Open any UPI app</b> (GPay, PhonePe, Paytm, BHIM), tap <b>Scan</b>, then choose the <b>gallery / photo</b> icon and pick the QR code. You can also scan it from another phone or a computer screen.</li>
+          <li><b>Save this QR code</b> (or take a screenshot of it).</li>
+          <li><b>Open any UPI app</b> (GPay, PhonePe, Paytm, BHIM), tap <b>Scan</b>, then the <b>gallery / photo</b> icon, and pick the QR code. You can also scan it from another phone or a laptop screen.</li>
           <li><b>Pay ₹399</b> to <b>Genesis The Fitness Studio</b>.</li>
-          <li><b>Take a screenshot of the payment</b>. You'll send it to us on WhatsApp in the last step.</li>
+          <li><b>Screenshot the payment success screen</b>, then come back to this page.</li>
         </ol>
       </div>
-      <label class="f">UPI transaction ID (UTR) <span class="opt">(optional)</span>
-        <input type="text" name="utr" inputmode="numeric" placeholder="12-digit number from your payment receipt">
-        <span class="small">If you add it, we can confirm your spot faster.</span>
-      </label>
 
-      <div class="step-title"><span class="n">3</span><span class="heading">Confirm</span></div>
+      <div class="step-title"><span class="n">3</span><span class="heading">Upload your payment screenshot</span></div>
+      <div class="upload" id="uploadBox">
+        <input type="file" id="shot" name="screenshot" accept="image/*" hidden>
+        <label for="shot" class="btn ghost block" id="shotBtn">Choose payment screenshot</label>
+        <div class="shot-preview" id="shotPreview" hidden>
+          <img id="shotImg" alt="Your payment screenshot">
+          <div>
+            <p class="shot-status" id="shotStatus"></p>
+            <label for="shot" class="small change">Choose a different screenshot</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-title"><span class="n">4</span><span class="heading">Confirm</span></div>
       <label class="check"><input type="checkbox" name="waiver" required><span>I'm fit to take part in a run, I'll go at my own pace, and I take part at my own risk. I'll tell the coaches about any injury or medical condition before the run.</span></label>
 
       <p class="err" id="formErr" role="alert"></p>
-      <button class="btn block" type="submit" id="submitBtn">Register &amp; send confirmation</button>
-      <p class="small">When you submit, WhatsApp opens with your registration ready to send to the Genesis team. <b style="color:var(--white)">Send it, then attach your payment screenshot</b> in the same chat. We'll confirm your spot once the payment is checked.</p>
+      <button class="btn block" type="submit" id="submitBtn">Register</button>
     </form>
 
     <div class="done" id="done">
-      <p class="mono">Registration sent</p>
-      <h3>See you on 2 January.</h3>
-      <p class="lead">We've received your details. In WhatsApp, tap <b>send</b>, then <b>attach your payment screenshot</b> in the same chat. The Genesis team will confirm your spot there once the payment is checked.</p>
-      <p class="small" style="margin-top:12px">WhatsApp didn't open? <a id="waFallback" href="#" style="color:var(--red-bright)">Tap here to send your confirmation.</a></p>
+      <p class="mono">You're registered</p>
+      <h3 id="thanksTitle">Thank you!</h3>
+      <p class="lead">Your spot for the Genesis Run on <b>Saturday 2 January, 7 AM at Cafe TOS</b> is booked, pending a quick check of your payment.</p>
+      <div class="last-step">
+        <p class="mono" style="color:var(--white)">Last step · send it to us on WhatsApp</p>
+        <ol class="pay-steps">
+          <li>Tap the button below. WhatsApp opens with your registration already typed. <b>Tap send.</b></li>
+          <li>In the same chat, tap <b>📎 / +</b> and attach your <b>payment screenshot</b> (it's the latest photo in your gallery).</li>
+        </ol>
+        <a class="btn block" id="waBtn" href="#">Send to Genesis on WhatsApp</a>
+        <button type="button" class="btn ghost block" id="shareBtn" hidden>Or share the screenshot straight to WhatsApp</button>
+      </div>
+      <p class="small" style="margin-top:14px">We'll confirm your spot in the WhatsApp chat once the payment is checked. Questions? Message us on <a id="waPlain" href="#" style="color:var(--red-bright)">WhatsApp</a>.</p>
     </div>
   </section>
 </main>
@@ -322,11 +350,58 @@ var CFG = {
   }
 
   var form=document.getElementById('runForm'), err=document.getElementById('formErr');
+  var shotInput=document.getElementById('shot'), shotFile=null, shotCheck='none';
+
+  // ── Screenshot: preview + quick automatic check (reads the text in the image) ──
+  shotInput.addEventListener('change',function(){
+    var file=shotInput.files&&shotInput.files[0];
+    if(!file) return;
+    if(!/^image\//.test(file.type)){ setStatus('warn','That file isn\u2019t an image. Please choose your payment screenshot.'); return; }
+    shotFile=file; shotCheck='checking'; trackCheckout();
+    var url=URL.createObjectURL(file);
+    document.getElementById('shotImg').src=url;
+    document.getElementById('shotPreview').hidden=false;
+    document.getElementById('shotBtn').hidden=true;
+    setStatus('', '<span class="spin"></span>Checking your screenshot\u2026');
+    checkShot(file).then(function(r){
+      if(shotFile!==file) return;
+      shotCheck=r;
+      if(r==='ok') setStatus('ok','\u2713 Looks good: we can see a \u20b9399 payment.');
+      else if(r==='noamount') setStatus('warn','We couldn\u2019t spot \u20b9399 in this screenshot. Make sure it\u2019s the payment success screen. You can still continue and we\u2019ll check it ourselves.');
+      else setStatus('', 'Screenshot added. We\u2019ll check the payment ourselves.');
+    });
+  });
+  function setStatus(cls,html){ var el=document.getElementById('shotStatus'); el.className='shot-status'+(cls?' '+cls:''); el.innerHTML=html; }
+  function loadScript(src){ return new Promise(function(res,rej){ var t=document.createElement('script'); t.src=src; t.onload=res; t.onerror=rej; document.head.appendChild(t); }); }
+  function checkShot(file){
+    var timeout=new Promise(function(res){ setTimeout(function(){ res('skipped'); },20000); });
+    var work=(window.Tesseract?Promise.resolve():loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'))
+      .then(function(){ return Tesseract.createWorker('eng'); })
+      .then(function(w){ return w.setParameters({tessedit_pageseg_mode:'11'}).then(function(){ return w.recognize(file); }).then(function(out){ w.terminate(); return out; }); })
+      .then(function(out){
+        var t=(out&&out.data&&out.data.text||'').replace(/[,\s]/g,' ');
+        return /(^|[^\d])399([^\d]|$)/.test(t) ? 'ok' : 'noamount';
+      })
+      .catch(function(){ return 'skipped'; });
+    return Promise.race([work,timeout]);
+  }
+  function shrink(file){
+    return new Promise(function(res){
+      try{
+        var img=new Image(); img.onload=function(){
+          var m=1600, w=img.width, h=img.height, k=Math.min(1,m/Math.max(w,h));
+          var c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          c.toBlob(function(b){ res(b||file); },'image/jpeg',0.82);
+        }; img.onerror=function(){ res(file); }; img.src=URL.createObjectURL(file);
+      }catch(e){ res(file); }
+    });
+  }
+
   form.addEventListener('submit',function(e){
     e.preventDefault(); err.textContent='';
     var f=form.elements;
     var phone=(f.phone.value||'').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
-    var utr=(f.utr.value||'').replace(/\s/g,'');
     var dist=(form.querySelector('input[name=distance]:checked')||{}).value;
     if(!f.name.value.trim()) return fail('Please enter your name.', f.name);
     if(!/^[6-9]\d{9}$/.test(phone)) return fail('Please enter a valid 10-digit mobile number.', f.phone);
@@ -334,36 +409,53 @@ var CFG = {
     if(!f.area.value) return fail('Please choose your area.', f.area);
     if(!dist) return fail('Please choose a distance.');
     if(!f.activity.value) return fail('Please tell us how active you are right now.', f.activity);
-    if(utr && !/^\d{12}$/.test(utr)) return fail('The UPI transaction ID (UTR) should be 12 digits. Check it, or leave it blank and send your payment screenshot.', f.utr);
+    if(!shotFile) return fail('Please upload your payment screenshot (step 3).', document.getElementById('shotBtn'));
     if(!f.waiver.checked) return fail('Please tick the confirmation box.', f.waiver);
 
-    var d={name:f.name.value.trim(),phone:phone,email:f.email.value.trim(),area:f.area.value,distance:dist,activity:f.activity.value,question:f.question.value.trim(),utr:utr};
-    var msg='GENESIS RUN · SAT 2 JAN 2027 · REGISTRATION\n'+
+    var d={name:f.name.value.trim(),phone:phone,email:f.email.value.trim(),area:f.area.value,distance:dist,activity:f.activity.value,question:f.question.value.trim()};
+    var first=d.name.split(/\s+/)[0];
+    var checkNote = shotCheck==='ok' ? 'screenshot shows \u20b9399' : (shotCheck==='noamount' ? 'screenshot needs a manual check' : 'screenshot not auto-checked');
+    var msg='GENESIS RUN \u00b7 SAT 2 JAN 2027 \u00b7 REGISTRATION\n'+
       'Name: '+d.name+'\nWhatsApp: '+d.phone+(d.email?'\nEmail: '+d.email:'')+
       '\nArea: '+d.area+'\nDistance: '+d.distance+'\nActivity: '+d.activity+
-      '\nPaid: ₹'+CFG.price+' by UPI'+(d.utr?' · UTR '+d.utr:'')+
+      '\nPaid: \u20b9'+CFG.price+' by UPI'+
       (d.question?'\nQuestion for coaches: '+d.question:'')+
-      '\n\nI'm sending my payment screenshot next. Please confirm my spot.';
+      '\n\nAttaching my payment screenshot below. Please confirm my spot.';
     var wa='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg);
 
-    document.getElementById('submitBtn').disabled=true;
+    var btn=document.getElementById('submitBtn'); btn.disabled=true; btn.textContent='Registering\u2026';
 
-    // Copy of every registration to the studio inbox
-    try{
-      fetch('https://formsubmit.co/ajax/'+CFG.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(Object.assign({_subject:'Genesis Run registration: '+d.name+(d.utr?' (UTR '+d.utr+')':''),_template:'table',_captcha:'false'},d))}).catch(function(){});
-    }catch(x){}
+    // Copy of every registration, with the screenshot, to the studio inbox
+    shrink(shotFile).then(function(blob){
+      try{
+        var fd=new FormData();
+        fd.append('_subject','Genesis Run registration: '+d.name+' ('+checkNote+')');
+        fd.append('_template','table'); fd.append('_captcha','false');
+        Object.keys(d).forEach(function(k){ fd.append(k,d[k]); });
+        fd.append('payment_check',checkNote);
+        fd.append('attachment',blob,'payment-'+d.phone+'.jpg');
+        fetch('https://formsubmit.co/'+CFG.email,{method:'POST',mode:'no-cors',body:fd}).catch(function(){});
+      }catch(x){}
+    });
 
     if(window.fbq) fbq('track','Lead',{value:CFG.price,currency:'INR',content_name:'Genesis Run 2027'});
     if(typeof gtag==='function') gtag('event','conversion',{'send_to':'AW-18172550016/LumcCK-9icodEIC3rNlD'});
 
     form.style.display='none';
+    document.getElementById('thanksTitle').textContent='Thank you, '+first+', for registering!';
+    document.getElementById('waBtn').href=wa;
+    document.getElementById('waPlain').href='https://wa.me/'+CFG.whatsapp;
+    var shareBtn=document.getElementById('shareBtn');
+    try{
+      if(navigator.canShare && navigator.canShare({files:[shotFile]})){
+        shareBtn.hidden=false;
+        shareBtn.addEventListener('click',function(){ navigator.share({files:[shotFile],text:msg}).catch(function(){}); });
+      }
+    }catch(x){}
     var done=document.getElementById('done'); done.style.display='block';
-    document.getElementById('waFallback').href=wa;
-    done.scrollIntoView({behavior:'smooth',block:'start'});
-    setTimeout(function(){ window.location.href=wa; },400);
+    window.scrollTo({top:document.getElementById('register').offsetTop-10,behavior:'smooth'});
   });
-  function fail(m,el){ err.textContent=m; if(el&&el.focus) el.focus(); return false; }
+  function fail(m,el){ err.textContent=m; if(el&&el.focus) el.focus(); if(el&&el.scrollIntoView) el.scrollIntoView({block:'center'}); return false; }
 })();
 </script>
 </body>

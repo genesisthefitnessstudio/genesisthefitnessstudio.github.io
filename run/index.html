@@ -140,7 +140,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red-bright);outl
 .shot-status.warn{color:#e0a64a}
 .shot-status .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--muted);border-top-color:var(--white);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
-.change{display:inline-block;margin-top:8px;text-decoration:underline;cursor:pointer}
+.file-btn{position:relative;overflow:hidden;cursor:pointer}
+.file-btn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:200px;z-index:2}
+.change-btn{display:inline-block;margin-top:8px;text-decoration:underline;color:var(--silver);padding:6px 0}
 .last-step{margin-top:18px;display:grid;gap:14px;background:var(--off-black);border:1px solid var(--border);border-radius:12px;padding:16px}
 .done{display:none;text-align:left;background:var(--charcoal);border:1px solid var(--red-border);border-radius:12px;padding:22px}
 .done h3{font-family:var(--font-heading);font-weight:800;font-style:italic;text-transform:uppercase;font-size:1.8rem;color:var(--white);margin:8px 0}
@@ -262,13 +264,15 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
 
       <div class="step-title"><span class="n">3</span><span class="heading">Upload your payment screenshot</span></div>
       <div class="upload" id="uploadBox">
-        <input type="file" id="shot" name="screenshot" accept="image/*" hidden>
-        <label for="shot" class="btn ghost block" id="shotBtn">Choose payment screenshot</label>
+        <div class="file-btn btn block" id="shotBtn">
+          <span>📷 Upload payment screenshot</span>
+          <input type="file" id="shot" name="screenshot" accept="image/*" aria-label="Upload payment screenshot">
+        </div>
         <div class="shot-preview" id="shotPreview" hidden>
           <img id="shotImg" alt="Your payment screenshot">
           <div>
             <p class="shot-status" id="shotStatus"></p>
-            <label for="shot" class="small change">Choose a different screenshot</label>
+            <div class="file-btn change-btn small"><span>Choose a different screenshot</span><input type="file" id="shot2" accept="image/*" aria-label="Choose a different screenshot"></div>
           </div>
         </div>
       </div>
@@ -353,11 +357,12 @@ var CFG = {
   var shotInput=document.getElementById('shot'), shotFile=null, shotCheck='none';
 
   // ── Screenshot: preview + quick automatic check (reads the text in the image) ──
-  shotInput.addEventListener('change',function(){
-    var file=shotInput.files&&shotInput.files[0];
+  function onPick(){
+    var inp=this, file=inp.files&&inp.files[0];
     if(!file) return;
-    if(!/^image\//.test(file.type)){ setStatus('warn','That file isn\u2019t an image. Please choose your payment screenshot.'); return; }
+    if(file.type && !/^image\//.test(file.type)){ setStatus('warn','That file isn\u2019t an image. Please choose your payment screenshot.'); return; }
     shotFile=file; shotCheck='checking'; trackCheckout();
+    try{ inp.value=''; }catch(x){}
     var url=URL.createObjectURL(file);
     document.getElementById('shotImg').src=url;
     document.getElementById('shotPreview').hidden=false;
@@ -370,7 +375,9 @@ var CFG = {
       else if(r==='noamount') setStatus('warn','We couldn\u2019t spot \u20b9399 in this screenshot. Make sure it\u2019s the payment success screen. You can still continue and we\u2019ll check it ourselves.');
       else setStatus('', 'Screenshot added. We\u2019ll check the payment ourselves.');
     });
-  });
+  }
+  shotInput.addEventListener('change',onPick);
+  document.getElementById('shot2').addEventListener('change',onPick);
   function setStatus(cls,html){ var el=document.getElementById('shotStatus'); el.className='shot-status'+(cls?' '+cls:''); el.innerHTML=html; }
   function loadScript(src){ return new Promise(function(res,rej){ var t=document.createElement('script'); t.src=src; t.onload=res; t.onerror=rej; document.head.appendChild(t); }); }
   function checkShot(file){
